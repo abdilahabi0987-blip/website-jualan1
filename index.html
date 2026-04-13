@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kasir Studio - Dashboard Modern</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-crown"></i>
+                <span>Kasir<span class="highlight">Studio</span></span>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-page="dashboard">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-page="cashier">
+                    <i class="fas fa-cash-register"></i>
+                    <span>Kasir</span>
+                </a>
+                <a href="#" class="nav-item" data-page="stock">
+                    <i class="fas fa-boxes"></i>
+                    <span>Manajemen Stok</span>
+                </a>
+                <a href="#" class="nav-item" data-page="testimonials">
+                    <i class="fas fa-star"></i>
+                    <span>Testimoni</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="store-info">
+                    <i class="fas fa-store"></i>
+                    <span>Toko Maju Jaya</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Page -->
+            <div id="dashboardPage" class="page active">
+                <div class="page-header">
+                    <h1><i class="fas fa-chart-line"></i> Dashboard</h1>
+                    <div class="date-time" id="dateTime"></div>
+                </div>
+                
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Total Transaksi</h3>
+                            <p id="totalTransactions">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Total Pendapatan</h3>
+                            <p id="totalRevenue">Rp 0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-box"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Total Produk</h3>
+                            <p id="totalProducts">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Testimoni</h3>
+                            <p id="totalTestimonials">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Transactions -->
+                <div class="recent-section">
+                    <h2><i class="fas fa-history"></i> Transaksi Terbaru</h2>
+                    <div class="recent-list" id="recentTransactions">
+                        <!-- Recent transactions will be displayed here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cashier Page -->
+            <div id="cashierPage" class="page">
+                <div class="page-header">
+                    <h1><i class="fas fa-cash-register"></i> Kasir</h1>
+                </div>
+                
+                <div class="cashier-layout">
+                    <!-- Products Section -->
+                    <div class="products-section">
+                        <div class="search-bar">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="searchProduct" placeholder="Cari produk...">
+                        </div>
+                        <div class="product-grid" id="productGrid">
+                            <!-- Products will be displayed here -->
+                        </div>
+                    </div>
+
+                    <!-- Cart Section -->
+                    <div class="cart-section">
+                        <h2><i class="fas fa-shopping-cart"></i> Keranjang</h2>
+                        <div class="cart-items" id="cartItems">
+                            <div class="empty-cart">Keranjang masih kosong</div>
+                        </div>
+                        <div class="cart-summary">
+                            <div class="total-row">
+                                <span>Total:</span>
+                                <span id="cartTotal">Rp 0</span>
+                            </div>
+                            <div class="action-buttons">
+                                <button id="checkoutBtn" class="btn-checkout"><i class="fas fa-check-circle"></i> Checkout</button>
+                                <button id="clearCartBtn" class="btn-clear"><i class="fas fa-trash-alt"></i> Kosongkan</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stock Management Page -->
+            <div id="stockPage" class="page">
+                <div class="page-header">
+                    <h1><i class="fas fa-boxes"></i> Manajemen Stok</h1>
+                    <button id="addProductBtn" class="btn-add"><i class="fas fa-plus"></i> Tambah Produk</button>
+                </div>
+                
+                <div class="stock-table-container">
+                    <table class="stock-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nama Produk</th>
+                                <th>Harga</th>
+                                <th>Stok</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="stockTableBody">
+                            <!-- Stock items will be displayed here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Testimonials Page -->
+            <div id="testimonialsPage" class="page">
+                <div class="page-header">
+                    <h1><i class="fas fa-star"></i> Testimoni Pelanggan</h1>
+                    <button id="writeTestimonialBtn" class="btn-add"><i class="fas fa-pen"></i> Kirim Testimoni</button>
+                </div>
+                
+                <div class="testimonials-grid" id="testimonialsGrid">
+                    <!-- Testimonials will be displayed here -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal for Add/Edit Product -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modalTitle"><i class="fas fa-box"></i> Tambah Produk</h2>
+            <form id="productForm">
+                <input type="hidden" id="productId">
+                <div class="form-group">
+                    <label>Nama Produk</label>
+                    <input type="text" id="productName" required>
+                </div>
+                <div class="form-group">
+                    <label>Harga</label>
+                    <input type="number" id="productPrice" required>
+                </div>
+                <div class="form-group">
+                    <label>Stok</label>
+                    <input type="number" id="productStock" required>
+                </div>
+                <button type="submit" class="btn-submit"><i class="fas fa-save"></i> Simpan</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for Testimonial -->
+    <div id="testimonialModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2><i class="fas fa-star"></i> Kirim Testimoni</h2>
+            <form id="testimonialForm">
+                <div class="form-group">
+                    <label>Nama</label>
+                    <input type="text" id="testimonialName" placeholder="Nama Anda" required>
+                </div>
+                <div class="form-group">
+                    <label>Rating</label>
+                    <div class="rating-input">
+                        <i class="far fa-star" data-rating="1"></i>
+                        <i class="far fa-star" data-rating="2"></i>
+                        <i class="far fa-star" data-rating="3"></i>
+                        <i class="far fa-star" data-rating="4"></i>
+                        <i class="far fa-star" data-rating="5"></i>
+                    </div>
+                    <input type="hidden" id="testimonialRating" value="0">
+                </div>
+                <div class="form-group">
+                    <label>Testimoni</label>
+                    <textarea id="testimonialMessage" rows="4" placeholder="Tulis pengalaman Anda berbelanja di sini..." required></textarea>
+                </div>
+                <button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i> Kirim Testimoni</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for Checkout -->
+    <div id="checkoutModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2><i class="fas fa-receipt"></i> Detail Pembayaran</h2>
+            <div class="checkout-details">
+                <p><strong>Total Belanja:</strong> <span id="checkoutTotal">Rp 0</span></p>
+                <div class="payment-input">
+                    <label for="paymentAmount">Jumlah Pembayaran:</label>
+                    <input type="number" id="paymentAmount" placeholder="Masukkan jumlah pembayaran">
+                </div>
+                <p><strong>Kembalian:</strong> <span id="changeAmount">Rp 0</span></p>
+            </div>
+            <div class="modal-buttons">
+                <button id="processPaymentBtn" class="btn-process"><i class="fas fa-money-bill-wave"></i> Proses Pembayaran</button>
+                <button id="cancelPaymentBtn" class="btn-cancel"><i class="fas fa-times"></i> Batal</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Receipt -->
+    <div id="receiptModal" class="modal">
+        <div class="modal-content receipt-modal">
+            <span class="close-receipt">&times;</span>
+            <div class="receipt-content" id="receiptContent"></div>
+            <button id="printReceiptBtn" class="btn-print"><i class="fas fa-print"></i> Cetak Struk</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
